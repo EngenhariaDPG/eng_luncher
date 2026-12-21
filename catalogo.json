@@ -1,0 +1,121 @@
+{
+  "formato": 1,
+  "publicado_em": "2026-12-21",
+  "programas": [
+    {
+      "id": "eng-crm",
+      "nome": "Eng CRM",
+      "descricao": "Prospecção, campanhas, agenda e propostas",
+      "tipo": "instalador",
+      "versao": "2.57.0",
+      "chave_desinstalacao": "Eng",
+      "executavel": "Eng.exe",
+      "icone": "/icones/eng-crm.png",
+      "sha256": "d0c0c86f19d1b4c8bc0ffceb74d4e5d4b4bd32458656ccb54090976ecba556fb",
+      "tamanho": 18205382,
+      "url": "https://github.com/EngenhariaDPG/eng_luncher/releases/download/instaladores/EngCRM-setup.exe"
+    },
+    {
+      "id": "eng-erp",
+      "nome": "Eng ERP",
+      "descricao": "Clientes, projetos, contratos, ordens de serviço e vistorias",
+      "tipo": "instalador",
+      "versao": "1.26.0",
+      "chave_desinstalacao": "Eng ERP",
+      "executavel": "EngERP.exe",
+      "icone": "/icones/eng-erp.png",
+      "sha256": "e6e403fb3f7057833a6b21bcc06a1bd67265163f5604a263f2aea383877bd075",
+      "tamanho": 13561453,
+      "url": "https://github.com/EngenhariaDPG/eng_luncher/releases/download/instaladores/EngERP-setup.exe"
+    },
+    {
+      "id": "eng-erp-financeiro",
+      "nome": "Eng ERP Financeiro",
+      "descricao": "Contas a pagar e a receber, caixa e relatórios, dentro do Eng ERP",
+      "tipo": "instalador",
+      "versao": "1.6.0",
+      "chave_desinstalacao": "Eng ERP Financeiro",
+      "depende_de": "eng-erp",
+      "abre_por": "eng-erp",
+      "icone": "/icones/eng-erp-financeiro.png",
+      "sha256": "b0479223e9387349d5fbfabfe178c8d88b8e6879ccadf11fd4384acf1b87dc4c",
+      "tamanho": 1903505,
+      "url": "https://github.com/EngenhariaDPG/eng_luncher/releases/download/instaladores/EngERPFinanceiro-setup.exe"
+    },
+    {
+      "id": "eng-hvac",
+      "nome": "Eng HVAC",
+      "descricao": "Projeto de climatização: carga térmica, equipamentos, dutos e memorial",
+      "tipo": "instalador",
+      "versao": "0.11.1",
+      "chave_desinstalacao": "Eng HVAC",
+      "executavel": "EngHVAC.exe",
+      "icone": "/icones/eng-hvac.png",
+      "novidades_url": "https://github.com/EngenhariaDPG/HVAC-SISTEMA/blob/main/CHANGELOG.md",
+      "sha256": "3fc54f68fe9d9ded09546f98adcd2d07561808c0f05f4efbc34c5bcafc066f3a",
+      "tamanho": 317269708,
+      "url": "https://media.githubusercontent.com/media/EngenhariaDPG/HVAC-SISTEMA/562053062d782c49b436c58906231a6b6887a47d/instalador/EngHVAC-0.11.1-setup.exe"
+    },
+    {
+      "id": "eng-latex",
+      "nome": "Eng LaTeX",
+      "descricao": "Editor e compilador LaTeX offline, com modelos e documentação técnica",
+      "tipo": "zip",
+      "versao": "1.2",
+      "pasta_zip": "EngLaTeX",
+      "chave_desinstalacao": "Eng LaTeX",
+      "executavel": "EngLaTeX.exe",
+      "icone": "/icones/eng-latex.png",
+      "novidades_url": "https://github.com/EngenhariaDPG/ENG-LATEX#readme",
+      "sha256": "6dff12ebcc84b748ec626e0700e2040fec789433ea9e42856b7c60a76622a0fd",
+      "tamanho": 35756715,
+      "url": "https://github.com/EngenhariaDPG/eng_luncher/releases/download/instaladores/EngLaTeX-1.2-Windows.zip"
+    },
+    {
+      "id": "jf-obras",
+      "nome": "JF Obras",
+      "descricao": "Obras do CNO: mapa, rotas e visitas",
+      "tipo": "zip",
+      "versao": "1.0.0",
+      "pasta_zip": "JF Obras",
+      "preservar": [
+        "JF Obras - dados"
+      ],
+      "chave_desinstalacao": "JF Obras",
+      "executavel": "JFObras.exe",
+      "icone": "/icones/jf-obras.png",
+      "sha256": "d9a32f676248e57606ca6bd01e19523f4da4550bfe77a77084605d276d46266e",
+      "tamanho": 5204993,
+      "url": "https://github.com/EngenhariaDPG/eng_luncher/releases/download/instaladores/JFObras.zip"
+    },
+    {
+      "id": "eng-vault",
+      "nome": "Eng Vault",
+      "descricao": "Controle de revisões de arquivos de engenharia",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng Vault",
+      "icone": "/icones/eng-vault.png"
+    },
+    {
+      "id": "eng-custos",
+      "nome": "Eng Custos",
+      "descricao": "Custo, prazos e PCP de projetos de fabricação",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng Custos"
+    },
+    {
+      "id": "eng-bim",
+      "nome": "Eng BIM",
+      "descricao": "BIM para MEP: climatização, exaustão, sprinklers e incêndio",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng BIM"
+    },
+    {
+      "id": "eng-marketing",
+      "nome": "Eng Marketing",
+      "descricao": "Planejamento das postagens de várias empresas",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng Marketing"
+    }
+  ]
+}
