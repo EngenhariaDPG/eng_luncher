@@ -1,0 +1,24 @@
+[package]
+name = "eng-launcher-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Eng Launcher — instala, atualiza, abre e desinstala os programas da suíte Eng"
+
+[[bin]]
+name = "EngLauncher"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+eng-launcher-nucleo = { path = "../../crates/nucleo" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+
+[features]
+# build de release: embute as telas (ui/dist) no executável
+custom-protocol = ["tauri/custom-protocol"]

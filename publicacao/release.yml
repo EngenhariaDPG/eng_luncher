@@ -1,0 +1,23 @@
+# Roda no GitHub (Actions) a cada envio do ramo `instaladores`: recria a Release "instaladores" com todos os
+# arquivos do ramo (instaladores, zips, catalogo.json). Usa a permissão do próprio repositório (github.token):
+# não precisa de senha nem de token pessoal. Este arquivo é copiado para o ramo por ferramentas/publicar.py.
+name: Release dos instaladores
+on:
+  push:
+    branches: [instaladores]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recria a Release "instaladores"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # todos os arquivos da raiz, menos as notas (que viram o texto da Release)
+          ARQUIVOS=$(find . -maxdepth 1 -type f ! -name 'VERSOES.md' -printf '%f\n')
+          gh release delete instaladores --yes --cleanup-tag || true
+          gh release create instaladores $ARQUIVOS \
+            --title "Instaladores mais recentes" --notes-file VERSOES.md --target "$GITHUB_SHA" --latest

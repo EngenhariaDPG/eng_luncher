@@ -1,0 +1,30 @@
+# Eng Launcher — workspace.
+#
+# crates/nucleo  : toda a regra (catálogo, versões, o que está instalado, baixar, instalar, abrir). Testável no Linux.
+# apps/desktop   : o programa Tauri, que só liga a interface (ui/) ao núcleo.
+[workspace]
+resolver = "2"
+members = ["crates/nucleo", "apps/desktop"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+authors = ["Eng. Denys Pinto Gonçalves"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+sha2 = "0.10"
+hex = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+# rustls em vez de OpenSSL: compila para Windows a partir do Linux (mingw) sem bibliotecas extras
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

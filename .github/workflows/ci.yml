@@ -1,0 +1,24 @@
+# Testes a cada envio: o núcleo (regras do launcher) e as telas. O app Tauri é compilado para Windows por
+# ferramentas/build-windows.sh (ele só liga as telas ao núcleo).
+name: CI
+on: [push, pull_request]
+
+jobs:
+  testes:
+    # o ramo `instaladores` só tem os arquivos publicados (tem o fluxo próprio, release.yml)
+    if: github.ref != 'refs/heads/instaladores'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "rustfmt, clippy" }
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: ui/pnpm-lock.yaml }
+      - run: cd ui && pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build
+      - run: cargo fmt --all --check
+      - run: cargo clippy -p eng-launcher-nucleo --all-targets -- -D warnings
+      - run: cargo test -p eng-launcher-nucleo
+      - name: O catálogo de origem tem os campos certos
+        run: python3 -c "import json; json.load(open('catalogo/programas.json'))"

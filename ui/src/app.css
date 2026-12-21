@@ -1,0 +1,131 @@
+/* Visual da suíte Eng: tema grafite (área de trabalho de programa de CAD), as mesmas cores do Eng CRM
+   (ENG-CLAUDE, app/src/app.css). Os quatro tamanhos de texto também são os da suíte. */
+
+:root {
+  --fundo: #1b1f24;
+  --superficie: #22272d;
+  --superficie-2: #2a2f36;
+  --borda: #343b43;
+  --borda-forte: #454d56;
+  --texto: #e6e9ec;
+  --texto-2: #a9b2bb;
+  --texto-3: #808a94;
+  --sobre-cor: #0e1a22;
+  --acento: #2fa4d9;
+  --acento-forte: #5cc0ee;
+  --acento-suave: #173a4c;
+  --ok: #4cc38a;
+  --ok-suave: #173d30;
+  --alerta: #f0b357;
+  --alerta-suave: #45331a;
+  --perigo: #f2857e;
+  --perigo-suave: #4a2323;
+  --barra: #16191d;
+
+  /* tamanhos de texto da suíte */
+  --t-pagina: 20px;
+  --t-cartao: 14px;
+  --t-texto: 13px;
+  --t-legenda: 12px;
+
+  --fonte: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --fonte-mono: 'IBM Plex Mono', Consolas, ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: var(--t-texto);
+  line-height: 19px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#app {
+  height: 100%;
+}
+
+/* ---- botões ---- */
+.botao {
+  font: inherit;
+  font-size: var(--t-texto);
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 1px solid var(--borda-forte);
+  background: var(--superficie-2);
+  color: var(--texto);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.botao:hover:not(:disabled) {
+  border-color: var(--texto-3);
+}
+.botao:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.botao.principal {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-cor);
+  font-weight: 600;
+}
+.botao.principal:hover:not(:disabled) {
+  background: var(--acento-forte);
+  border-color: var(--acento-forte);
+}
+.botao.perigo {
+  color: var(--perigo);
+}
+.botao.perigo.cheio {
+  background: var(--perigo);
+  border-color: var(--perigo);
+  color: var(--sobre-cor);
+  font-weight: 600;
+}
+.botao.discreto {
+  background: transparent;
+  border-color: transparent;
+  color: var(--texto-2);
+}
+.botao.discreto:hover:not(:disabled) {
+  color: var(--texto);
+  border-color: var(--borda);
+}
+
+/* ---- etiquetas de situação ---- */
+.etiqueta {
+  display: inline-block;
+  font-size: var(--t-legenda);
+  line-height: 16px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--superficie-2);
+  color: var(--texto-2);
+}
+.etiqueta.ok {
+  background: var(--ok-suave);
+  color: var(--ok);
+}
+.etiqueta.alerta {
+  background: var(--alerta-suave);
+  color: var(--alerta);
+}
+.etiqueta.acento {
+  background: var(--acento-suave);
+  color: var(--acento-forte);
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+}

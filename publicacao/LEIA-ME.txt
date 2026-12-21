@@ -1,0 +1,21 @@
+ENG LAUNCHER
+============
+
+Instala, atualiza, abre e desinstala os programas da suíte Eng (Eng CRM, Eng ERP, Financeiro,
+Eng HVAC, Eng LaTeX, JF Obras e os que vierem).
+
+COMO USAR
+1. Extraia esta pasta ("Eng Launcher") onde quiser. Sugestão: %LOCALAPPDATA%\Programs\Eng Launcher
+2. Abra o EngLauncher.exe.
+3. Em cada programa: Instalar, Abrir, Atualizar ou Desinstalar.
+
+O QUE PRECISA
+- Windows 10 ou 11 (64 bits) com o WebView2 (já vem no Windows 11; no 10, os instaladores da suíte instalam).
+- Internet para baixar. Sem internet, o launcher mostra a última lista guardada e abre o que já está instalado.
+
+SEGURANÇA
+- Cada arquivo baixado é conferido pelo SHA-256 publicado no catálogo antes de ser usado.
+- Nada pede administrador: tudo instala na pasta do usuário.
+- Desinstalar tira o programa; os dados (banco, arquivos, configurações) ficam guardados.
+
+Catálogo: https://github.com/EngenhariaDPG/eng_luncher/releases/tag/instaladores

@@ -1,0 +1,22 @@
+[package]
+name = "eng-launcher-nucleo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Regras do Eng Launcher: catálogo, versões, programas instalados, download conferido e instalação"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+hex.workspace = true
+zip.workspace = true
+reqwest.workspace = true
+
+# O registro do Windows (chaves de desinstalação em HKCU) só existe no Windows
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[dev-dependencies]
+tempfile.workspace = true

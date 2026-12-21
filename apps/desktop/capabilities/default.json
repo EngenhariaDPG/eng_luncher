@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissões da janela do Eng Launcher: os comandos do próprio launcher, eventos e abrir links de novidades",
+  "windows": ["main"],
+  "permissions": ["core:default", "opener:allow-open-url"]
+}

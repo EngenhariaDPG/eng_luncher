@@ -1,0 +1,108 @@
+{
+  "_leia": "Fonte do catálogo. Edite aqui (versão, arquivo) e rode ferramentas/publicar.py: ele calcula SHA-256 e tamanho e gera o catalogo.json. Formato em docs/catalogo.md.",
+  "programas": [
+    {
+      "id": "eng-crm",
+      "nome": "Eng CRM",
+      "descricao": "Prospecção, campanhas, agenda e propostas",
+      "tipo": "instalador",
+      "versao": "2.57.0",
+      "arquivo": "EngCRM-setup.exe",
+      "chave_desinstalacao": "Eng",
+      "executavel": "Eng.exe",
+      "icone": "/icones/eng-crm.png"
+    },
+    {
+      "id": "eng-erp",
+      "nome": "Eng ERP",
+      "descricao": "Clientes, projetos, contratos, ordens de serviço e vistorias",
+      "tipo": "instalador",
+      "versao": "1.26.0",
+      "arquivo": "EngERP-setup.exe",
+      "chave_desinstalacao": "Eng ERP",
+      "executavel": "EngERP.exe",
+      "icone": "/icones/eng-erp.png"
+    },
+    {
+      "id": "eng-erp-financeiro",
+      "nome": "Eng ERP Financeiro",
+      "descricao": "Contas a pagar e a receber, caixa e relatórios, dentro do Eng ERP",
+      "tipo": "instalador",
+      "versao": "1.6.0",
+      "arquivo": "EngERPFinanceiro-setup.exe",
+      "chave_desinstalacao": "Eng ERP Financeiro",
+      "depende_de": "eng-erp",
+      "abre_por": "eng-erp",
+      "icone": "/icones/eng-erp-financeiro.png"
+    },
+    {
+      "id": "eng-hvac",
+      "nome": "Eng HVAC",
+      "descricao": "Projeto de climatização: carga térmica, equipamentos, dutos e memorial",
+      "tipo": "instalador",
+      "versao": "0.11.1",
+      "arquivo": "EngHVAC-0.11.1-setup.exe",
+      "_url_externa": "317 MB: grande demais para copiar; baixa direto do repositório público HVAC-SISTEMA, fixado no commit (o link não quebra quando o main muda)",
+      "url_externa": "https://media.githubusercontent.com/media/EngenhariaDPG/HVAC-SISTEMA/562053062d782c49b436c58906231a6b6887a47d/instalador/EngHVAC-0.11.1-setup.exe",
+      "chave_desinstalacao": "Eng HVAC",
+      "executavel": "EngHVAC.exe",
+      "icone": "/icones/eng-hvac.png",
+      "novidades_url": "https://github.com/EngenhariaDPG/HVAC-SISTEMA/blob/main/CHANGELOG.md"
+    },
+    {
+      "id": "eng-latex",
+      "nome": "Eng LaTeX",
+      "descricao": "Editor e compilador LaTeX offline, com modelos e documentação técnica",
+      "tipo": "zip",
+      "versao": "1.2",
+      "arquivo": "EngLaTeX-1.2-Windows.zip",
+      "pasta_zip": "EngLaTeX",
+      "chave_desinstalacao": "Eng LaTeX",
+      "executavel": "EngLaTeX.exe",
+      "icone": "/icones/eng-latex.png",
+      "novidades_url": "https://github.com/EngenhariaDPG/ENG-LATEX#readme"
+    },
+    {
+      "id": "jf-obras",
+      "nome": "JF Obras",
+      "descricao": "Obras do CNO: mapa, rotas e visitas",
+      "tipo": "zip",
+      "versao": "1.0.0",
+      "arquivo": "JFObras.zip",
+      "pasta_zip": "JF Obras",
+      "preservar": ["JF Obras - dados"],
+      "chave_desinstalacao": "JF Obras",
+      "executavel": "JFObras.exe",
+      "icone": "/icones/jf-obras.png"
+    },
+    {
+      "id": "eng-vault",
+      "nome": "Eng Vault",
+      "descricao": "Controle de revisões de arquivos de engenharia",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng Vault",
+      "icone": "/icones/eng-vault.png"
+    },
+    {
+      "id": "eng-custos",
+      "nome": "Eng Custos",
+      "descricao": "Custo, prazos e PCP de projetos de fabricação",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng Custos"
+    },
+    {
+      "id": "eng-bim",
+      "nome": "Eng BIM",
+      "descricao": "BIM para MEP: climatização, exaustão, sprinklers e incêndio",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng BIM"
+    },
+    {
+      "id": "eng-marketing",
+      "nome": "Eng Marketing",
+      "descricao": "Planejamento das postagens de várias empresas",
+      "tipo": "em_breve",
+      "chave_desinstalacao": "Eng Marketing"
+    }
+  ]
+}
