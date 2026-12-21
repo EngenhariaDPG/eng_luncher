@@ -1,5 +1,10 @@
 # Changelog — Eng Launcher
 
+## Não lançado
+
+- Ícone próprio do Eng LaTeX (`ui/public/icones/eng-latex.png`, 128 px), o mesmo do `EngLaTeX.exe` 1.2.1, no lugar
+  do provisório de 64 px.
+
 ## 0.1.0 — 2026-12-21
 
 Primeira versão.
