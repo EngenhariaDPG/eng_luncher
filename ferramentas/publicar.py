@@ -12,18 +12,24 @@ Como funciona (sem senha nem token):
 Arquivos com "url_externa" (ex.: o Eng HVAC, 317 MB, já público no HVAC-SISTEMA) não são copiados: só têm o
 SHA-256 calculado a partir da cópia local, e o catálogo aponta para o endereço externo.
 
+Programas com "fonte" (o ENG-CLAUDE) pegam a versão do versoes.json do repositório deles, e o arquivo que falta na
+pasta é baixado de lá e conferido (fontes.py). A publicação automática (atualizar.py, a cada 30 minutos) faz o mesmo
+sozinha: este script fica para a primeira publicação e para os programas sem fonte.
+
 Uso:
   python3 ferramentas/publicar.py --arquivos /pasta/com/os/instaladores [--extra EngLauncher.zip] [--enviar]
 """
 
 import argparse
 import datetime
-import hashlib
 import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+import fontes
+from fontes import sha256
 
 RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "catalogo" / "programas.json"
@@ -35,16 +41,7 @@ URL_BASE = f"{REPOSITORIO}/releases/download/instaladores/"
 FORMATO = 1
 
 # campos de programas.json que não vão para o catálogo (são só da publicação)
-SO_DA_FONTE = {"arquivo", "url_externa"}
-
-
-def sha256(caminho: Path) -> str:
-    """SHA-256 em hexadecimal minúsculo, lendo em pedaços (arquivos grandes)."""
-    h = hashlib.sha256()
-    with caminho.open("rb") as f:
-        for pedaco in iter(lambda: f.read(1 << 20), b""):
-            h.update(pedaco)
-    return h.hexdigest()
+SO_DA_FONTE = {"arquivo", "url_externa", "fonte"}
 
 
 def montar_catalogo(fonte: dict, pasta: Path) -> tuple[dict, list[Path]]:
@@ -53,7 +50,10 @@ def montar_catalogo(fonte: dict, pasta: Path) -> tuple[dict, list[Path]]:
     for p in fonte["programas"]:
         # chaves começadas com "_" são comentários
         saida = {k: v for k, v in p.items() if not k.startswith("_") and k not in SO_DA_FONTE}
-        if p["tipo"] != "em_breve":
+        if p["tipo"] != "em_breve" and "_sha256" in p:
+            # o externo que não mudou de versão (atualizar.py): o SHA-256 e o tamanho do catálogo publicado
+            saida.update(sha256=p["_sha256"], tamanho=p["_tamanho"], url=p["url_externa"])
+        elif p["tipo"] != "em_breve":
             arquivo = pasta / p["arquivo"]
             if not arquivo.is_file():
                 sys.exit(f"falta o arquivo de {p['id']}: {arquivo}")
@@ -96,6 +96,14 @@ def main() -> None:
     a = ap.parse_args()
 
     fonte = json.loads(FONTE.read_text(encoding="utf-8"))
+    # os programas com fonte: a versão do versoes.json; o arquivo que falta (ou é outro) vem de lá, conferido
+    lidas = fontes.Fontes()
+    for p in fonte["programas"]:
+        item = fontes.aplicar(p, lidas)
+        destino = a.arquivos / p.get("arquivo", "")
+        if item and (not destino.is_file() or sha256(destino) != item["sha256"]):
+            print(f"baixando {p['id']} {item['versao']} da fonte")
+            lidas.baixar(item, destino)
     catalogo, copiar = montar_catalogo(fonte, a.arquivos)
     copiar += [a.arquivos / e for e in a.extra]
 

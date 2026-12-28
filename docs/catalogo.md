@@ -37,6 +37,7 @@ As regras abaixo são conferidas por `crates/nucleo/src/catalogo.rs` — no laun
 | Campo | O que é |
 | --- | --- |
 | `arquivo` | Nome do arquivo na pasta passada a `--arquivos`. Vira `url` = Release + nome, e é copiado para a Release. |
+| `fonte` | `{"manifesto": "<url do versoes.json>", "id": "<id lá>"}`. A versão vem desse arquivo, não daqui; o arquivo é baixado de lá e conferido. Usado por `atualizar.py` (o fluxo automático) e por `publicar.py`. Formato do `versoes.json` em `ferramentas/fontes.py`. |
 | `url_externa` | Endereço público fora da Release (ex.: o Eng HVAC, 317 MB, no HVAC-SISTEMA). O arquivo local só serve para calcular o SHA-256. Fixe o endereço num commit, não num ramo, para não quebrar quando o ramo mudar. |
 | `_qualquer` | Campos começados com `_` são comentários e não vão para o catálogo. |
 

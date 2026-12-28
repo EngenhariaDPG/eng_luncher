@@ -1,5 +1,15 @@
 # Changelog — Eng Launcher
 
+## Publicação automática — 2026-12-28
+
+O launcher instalado (0.1.0) não muda: o que muda é como o catálogo é publicado.
+
+- O fluxo **Atualizar o catálogo** (a cada 30 minutos) lê o `versoes.json` do ENG-CLAUDE e publica sozinho a versão
+  nova do Eng CRM, do Eng ERP, do Financeiro e do JF Obras. Antes, cada versão pedia publicar à mão aqui, e o
+  launcher não mostrava "Atualizar" (o Eng ERP 1.26.1 ficou de fora assim).
+- `ferramentas/fontes.py` (o versoes.json), `ferramentas/atualizar.py` (o fluxo) e o campo `fonte` em
+  `catalogo/programas.json`; o `publicar.py` usa a mesma fonte.
+
 ## 0.1.0 — 2026-12-21
 
 Primeira versão.
