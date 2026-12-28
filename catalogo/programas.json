@@ -1,5 +1,5 @@
 {
-  "_leia": "Fonte do catálogo. Edite aqui (versão, arquivo) e rode ferramentas/publicar.py: ele calcula SHA-256 e tamanho e gera o catalogo.json. Formato em docs/catalogo.md.",
+  "_leia": "Fonte do catálogo. Os programas com \"fonte\" (o ENG-CLAUDE) atualizam sozinhos: o fluxo atualizar-catalogo.yml lê o versoes.json deles a cada 30 minutos. Os outros: edite aqui (versão, arquivo) e rode ferramentas/publicar.py. Formato em docs/catalogo.md.",
   "programas": [
     {
       "id": "eng-crm",
@@ -7,7 +7,12 @@
       "descricao": "Prospecção, campanhas, agenda e propostas",
       "tipo": "instalador",
       "versao": "2.57.0",
+      "_versao": "vem da fonte (o versoes.json do ENG-CLAUDE); este número é só a referência da última publicação à mão",
       "arquivo": "EngCRM-setup.exe",
+      "fonte": {
+        "manifesto": "https://raw.githubusercontent.com/EngenhariaDPG/ENG-CLAUDE/instaladores/versoes.json",
+        "id": "eng-crm"
+      },
       "chave_desinstalacao": "Eng",
       "executavel": "Eng.exe",
       "icone": "/icones/eng-crm.png"
@@ -18,7 +23,12 @@
       "descricao": "Clientes, projetos, contratos, ordens de serviço e vistorias",
       "tipo": "instalador",
       "versao": "1.26.0",
+      "_versao": "vem da fonte (o versoes.json do ENG-CLAUDE); este número é só a referência da última publicação à mão",
       "arquivo": "EngERP-setup.exe",
+      "fonte": {
+        "manifesto": "https://raw.githubusercontent.com/EngenhariaDPG/ENG-CLAUDE/instaladores/versoes.json",
+        "id": "eng-erp"
+      },
       "chave_desinstalacao": "Eng ERP",
       "executavel": "EngERP.exe",
       "icone": "/icones/eng-erp.png"
@@ -29,7 +39,12 @@
       "descricao": "Contas a pagar e a receber, caixa e relatórios, dentro do Eng ERP",
       "tipo": "instalador",
       "versao": "1.6.0",
+      "_versao": "vem da fonte (o versoes.json do ENG-CLAUDE); este número é só a referência da última publicação à mão",
       "arquivo": "EngERPFinanceiro-setup.exe",
+      "fonte": {
+        "manifesto": "https://raw.githubusercontent.com/EngenhariaDPG/ENG-CLAUDE/instaladores/versoes.json",
+        "id": "eng-erp-financeiro"
+      },
       "chave_desinstalacao": "Eng ERP Financeiro",
       "depende_de": "eng-erp",
       "abre_por": "eng-erp",
@@ -68,9 +83,16 @@
       "descricao": "Obras do CNO: mapa, rotas e visitas",
       "tipo": "zip",
       "versao": "1.0.0",
+      "_versao": "vem da fonte (o versoes.json do ENG-CLAUDE); este número é só a referência da última publicação à mão",
       "arquivo": "JFObras.zip",
+      "fonte": {
+        "manifesto": "https://raw.githubusercontent.com/EngenhariaDPG/ENG-CLAUDE/instaladores/versoes.json",
+        "id": "jf-obras"
+      },
       "pasta_zip": "JF Obras",
-      "preservar": ["JF Obras - dados"],
+      "preservar": [
+        "JF Obras - dados"
+      ],
       "chave_desinstalacao": "JF Obras",
       "executavel": "JFObras.exe",
       "icone": "/icones/jf-obras.png"

@@ -30,3 +30,6 @@ Thumbs.db
 /publicar/
 target-windows/
 /publicar/
+
+# --- Python ---
+__pycache__/

@@ -1,0 +1,45 @@
+# Atualiza sozinho o catálogo do Eng Launcher (ferramentas/atualizar.py): a cada 30 minutos, e quando alguém aperta
+# "Run workflow" na aba Actions. Lê o versoes.json dos programas com fonte (o ENG-CLAUDE); com versão nova, baixa o
+# arquivo, confere o SHA-256, confere o catálogo com as regras do launcher e recria a Release "instaladores".
+# O launcher instalado vê "Atualizar" na próxima vez que abrir: não precisa de launcher novo.
+# Usa a permissão do próprio repositório (github.token): nenhum token pessoal.
+name: Atualizar o catálogo
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+# duas rodadas ao mesmo tempo recriariam a Release duas vezes
+concurrency: catalogo
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: O catálogo publicado agora
+        run: gh release download instaladores -p catalogo.json -D atual
+      - name: Alguma fonte tem versão nova?
+        id: conferir
+        run: python3 ferramentas/atualizar.py conferir --catalogo atual/catalogo.json | tee -a "$GITHUB_OUTPUT"
+      - name: Baixa a Release inteira
+        if: steps.conferir.outputs.mudou == 'true'
+        run: gh release download instaladores -D atual --clobber
+      - name: Monta a Release nova
+        if: steps.conferir.outputs.mudou == 'true'
+        run: python3 ferramentas/atualizar.py montar --atual atual --saida publicar
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.conferir.outputs.mudou == 'true'
+      - name: Confere o catálogo com as regras do launcher
+        if: steps.conferir.outputs.mudou == 'true'
+        run: cargo run -q -p eng-launcher-nucleo --example conferir_catalogo -- publicar/catalogo.json
+      - name: Recria a Release "instaladores"
+        if: steps.conferir.outputs.mudou == 'true'
+        run: |
+          cd publicar
+          ARQUIVOS=$(find . -maxdepth 1 -type f ! -name 'VERSOES.md' -printf '%f\n')
+          gh release delete instaladores --yes --cleanup-tag || true
+          gh release create instaladores $ARQUIVOS \
+            --title "Instaladores mais recentes" --notes-file VERSOES.md --target "$GITHUB_SHA" --latest

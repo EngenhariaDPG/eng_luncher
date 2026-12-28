@@ -41,6 +41,14 @@ Um lugar só para **instalar, atualizar, abrir e desinstalar** os programas da s
 
 ## Publicar uma versão nova de um programa
 
+**Programas com `fonte` (Eng CRM, Eng ERP, Financeiro, JF Obras): nada a fazer aqui.** O repositório do programa
+publica o `versoes.json` dele (o ENG-CLAUDE grava o seu a cada `scripts/publicar-instaladores.sh`). O fluxo
+**Atualizar o catálogo** (`.github/workflows/atualizar-catalogo.yml`, a cada 30 minutos, ou o botão "Run workflow" na
+aba Actions) lê esse arquivo, baixa o que mudou, confere o SHA-256 e as regras do launcher e recria a Release. O
+launcher instalado mostra "Atualizar" na próxima vez que abrir: **não precisa instalar launcher novo**.
+
+**Os outros (Eng HVAC, Eng LaTeX) e a primeira publicação:**
+
 1. Atualize a `versao` (e o `arquivo`, se o nome mudou) em [`catalogo/programas.json`](catalogo/programas.json).
 2. Ponha todos os arquivos numa pasta e rode:
    ```bash

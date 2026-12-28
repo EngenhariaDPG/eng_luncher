@@ -22,3 +22,5 @@ jobs:
       - run: cargo test -p eng-launcher-nucleo
       - name: O catálogo de origem tem os campos certos
         run: python3 -c "import json; json.load(open('catalogo/programas.json'))"
+      - name: A publicação automática (atualizar.py, fontes.py)
+        run: python3 -m unittest discover -s ferramentas
