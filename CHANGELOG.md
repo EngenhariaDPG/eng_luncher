@@ -1,5 +1,14 @@
 # Changelog — Eng Launcher
 
+## Eng Vault e Eng Custos — 2026-12-28
+
+Os dois saem de "Em breve" e passam a instalar, atualizar, abrir e desinstalar pelo launcher (o 0.1.0 instalado
+não muda). Cada um publica o próprio `versoes.json` no ramo `instaladores` do seu repositório
+(`scripts/publicar-instalador.sh`), e o fluxo **Atualizar o catálogo** pega as versões novas sozinho.
+
+- Eng Vault 0.5.0 (chave `EngVault`, `engvault.exe`) e Eng Custos 1.3.0 (chave `Eng Custos`, `eng-custos.exe`).
+- O Eng Custos fica sem ícone até um launcher novo trazer `/icones/eng-custos.png` (o 0.1.0 mostra as iniciais).
+
 ## Publicação automática — 2026-12-28
 
 O launcher instalado (0.1.0) não muda: o que muda é como o catálogo é publicado.
